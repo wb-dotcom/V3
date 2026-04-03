@@ -8,6 +8,7 @@
     "dev": "electron . --dev",
     "build": "electron-builder --mac dmg",
     "build:universal": "electron-builder --mac dmg --universal",
+    "build:win": "electron-builder --win nsis --x64",
     "postinstall": "electron-builder install-app-deps"
   },
   "dependencies": {
@@ -56,6 +57,24 @@
           ]
         }
       ]
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "build-assets/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "installerIcon": "build-assets/icon.png",
+      "installerHeaderIcon": "build-assets/icon.png",
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "V3 Social"
     },
     "dmg": {
       "title": "V3 Social ${version}",
