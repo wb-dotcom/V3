@@ -1,0 +1,81 @@
+{
+  "name": "v3-social",
+  "version": "3.1.0",
+  "description": "AI-powered social content engine",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "build": "electron-builder --mac dmg",
+    "build:universal": "electron-builder --mac dmg --universal",
+    "postinstall": "electron-builder install-app-deps"
+  },
+  "dependencies": {
+    "better-sqlite3": "^9.4.3",
+    "form-data": "^4.0.0",
+    "mammoth": "^1.12.0",
+    "node-fetch": "^2.7.0",
+    "sharp": "^0.33.5"
+  },
+  "devDependencies": {
+    "@electron/rebuild": "^4.0.3",
+    "electron": "^29.4.6",
+    "electron-builder": "^26.8.1"
+  },
+  "build": {
+    "appId": "com.v3social.app",
+    "productName": "V3 Social",
+    "copyright": "Copyright © 2025",
+    "asar": true,
+    "asarUnpack": [
+      "node_modules/better-sqlite3/**/*",
+      "node_modules/sharp/**/*"
+    ],
+    "directories": {
+      "output": "dist",
+      "buildResources": "build-assets"
+    },
+    "files": [
+      "**/*",
+      "!dist/**",
+      "!build-assets/**",
+      "!*.md",
+      "!.git/**",
+      "!.gitignore"
+    ],
+    "mac": {
+      "category": "public.app-category.productivity",
+      "hardenedRuntime": true,
+      "gatekeeperAssess": false,
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        }
+      ]
+    },
+    "dmg": {
+      "title": "V3 Social ${version}",
+      "window": {
+        "width": 540,
+        "height": 380
+      },
+      "contents": [
+        {
+          "x": 150,
+          "y": 185,
+          "type": "file"
+        },
+        {
+          "x": 390,
+          "y": 185,
+          "type": "link",
+          "path": "/Applications"
+        }
+      ]
+    }
+  }
+}
